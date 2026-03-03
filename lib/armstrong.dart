@@ -1,14 +1,18 @@
+import 'dart:io';
 void main(){
-  int number=153;
-  int OriginalNumber=number;
-  int result=0;
+  print("Enter a number:");
+  int number=int.parse(stdin.readLineSync()!);
+    int OriginalNumber=number;
+    int sum=0;
+    int digit=number.toString().length;
+  
   while(number>0){
     int digit=number%10;
-    result=digit*digit*digit;
+    sum+=(digit*digit*digit);
     number~/=10;
 
   }
-  if(result==OriginalNumber){
+  if(sum==OriginalNumber){
     print("$OriginalNumber is an armstrong number");
   }else{
     print("$OriginalNumber is not an armstrong number");
